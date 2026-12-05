@@ -66,6 +66,8 @@ oder separaten GitLab-Projekt gesetzt. Auf GitHub ist daher keine CI notwendig.
 - [Abnahmekriterien](docs/acceptance.md): prüfbare PoC-Kriterien
 - [Release-Nachweis](docs/release-evidence.md): bestätigte und noch offene Release-Eigenschaften
 - [Offene Entscheidungen](docs/open-questions.md): priorisierte Fragen vor dem Deployment
+- [Rollenmodell](docs/roles.md): Plattform-, Skill-, MCP- und Nutzersichten
+- [Struktur-/Zusammenspiellreview](docs/review.md): Komponenten, Datenfluss und Prüfpunkte
 
 ## Branch-/Deployment-Modell
 

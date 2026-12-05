@@ -4,6 +4,24 @@ Diese Liste trennt Entscheidungen, die vor dem ersten Deployment getroffen werde
 müssen, von späteren Produktivanforderungen. Vorschläge sind Standardwerte für den
 PoC und keine bestätigten Produktivvorgaben.
 
+## Empfohlene Vorentscheidung
+
+Für einen ersten PoC wird folgende Struktur vorgeschlagen:
+
+- ein kleiner MVP-Identity-Provider mit GitLab OIDC
+- eigene PostgreSQL-Services für MCPHub und SkillHub
+- Redis Managed Service für SkillHub
+- S3-kompatibles Object Storage für Skills
+- Docker-Images als primäres Deploymentformat
+- gepinnter Release-Digest statt Floating Tags
+- getrennte Apps für MCPHub, SkillHub Web, Backend und Scanner
+- interne CF-Verbindungen nur für Web→Backend und Backend→Scanner
+- Review-App pro Merge Request
+- manuelles Main-/Produktion-Deployment
+
+Diese Entscheidungen halten den PoC klein und isoliert. Sie dürfen erst nach der
+CF-, Broker- und Release-Prüfung als final gelten.
+
 ## P0 vor dem ersten Deployment
 
 ### Cloud Foundry
@@ -102,6 +120,46 @@ Vorgeschlagener Start:
 3. Welche Skills sind öffentlich, intern oder rollenbasiert?
 4. Wer darf MCP-Serverkonfigurationen, Credentials und Freigaben ändern?
 5. Wer darf eine Skill-Version veröffentlichen, zurückziehen oder löschen?
+
+### Vorgeschlagenes Rollenmodell
+
+Das Rollenmodell wird bewusst klein gehalten und als kombinierbare Unternehmensrollen
+modelliert. Die Detailrechte der Upstream-Produkte müssen auf die tatsächlichen
+Release-Fähigkeiten abgebildet werden.
+
+| Rolle | Sichtbar für | Darf |
+|---|---|---|
+| Benutzer | Angemeldeter Mitarbeiter | freigegebene Skills finden und installieren; freigegebene MCP-Funktionen verwenden |
+| Skill-Autor | Autorengruppe | eigene Skill-Versionen hochladen und Entwürfe verwalten |
+| Skill-Reviewer | Sicherheits-/Fachgruppe | entwürfe prüfen, freigeben oder ablehnen |
+| Skill-Publisher | Publishing-Gruppe | veröffentlichte Skills verwalten, zurückziehen oder löschen |
+| MCP-Benutzer | Benutzergruppe | autorisierte Remote-MCP-Server und Tools verwenden |
+| MCP-Administrator | Plattformgruppe | MCP-Server, Gruppen und Benutzerrechte verwalten |
+| Plattform-Administrator | Kleine IT-Betriebsgruppe | Hub, Services, Releases, Secrets und Infrastruktur verwalten |
+| Security Reviewer | Security-Gruppe | Scan-Ergebnisse und veröffentlichungsblockierende Befunde prüfen |
+| Audit-Viewer | Audit-/Kontrollgruppe | Leserechte auf Audit-Events, ohne Skill- oder Secret-Inhalte zu ändern |
+
+Für den PoC werden nur drei reale Gruppen empfohlen:
+
+- `ai-platform-admin`
+- `skillhub-publisher`
+- `ai-user`
+
+Optional kann `skillhub-reviewer` als eigene Gruppe hinzugefügt werden. MCPHub kann
+seine eigenen lokalen Benutzer zunächst behalten, sollte aber langfristig die
+Unternehmensidentität und Gruppenansprüche erhalten.
+
+### Verbotene Kombinationen
+
+Für den PoC sollte keine einzelne Person automatisch alle Rechte erhalten:
+
+- Plattform-Administrator darf keine Skill-Freigabe selbst abnehmen.
+- Skill-Reviewer darf keine Plattform-Secrets verändern.
+- MCP-Benutzer darf keine Remote-MCP-Konfiguration ändern.
+- Skill-Autor darf keine eigene Version veröffentlichen, wenn Vier-Augen-Prüfung gilt.
+
+Die Vier-Augen-Prüfung ist keine Produktvorgabe der PDF, sondern eine empfohlenen
+Unternehmenskontrolle für interne oder sicherheitskritische Skills.
 
 ## P2 vor produktionsnahem Betrieb
 
