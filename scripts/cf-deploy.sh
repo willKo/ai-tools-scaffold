@@ -27,6 +27,18 @@ cf set-env "${MCPHUB_APP}" MCPHUB_CREDENTIAL_ENCRYPTION_KEY "${MCPHUB_CREDENTIAL
 cf start "${MCPHUB_APP}"
 
 cf push "${SCANNER_APP}" -f cf/skillhub-scanner.yml --docker-image "${SKILLHUB_SCANNER_IMAGE:?Set SKILLHUB_SCANNER_IMAGE}" --no-start
+if [ -n "${SKILL_SCANNER_LLM_BASE_URL:-}" ] && [ "${SKILL_SCANNER_LLM_BASE_URL}" != "TODO_OPTIONAL_FULL_URL_OVERRIDE" ]; then
+  cf set-env "${SCANNER_APP}" SKILL_SCANNER_LLM_BASE_URL "${SKILL_SCANNER_LLM_BASE_URL}"
+elif [ -n "${SKILL_SCANNER_LLM_HOST:-}" ] && [ -n "${SKILL_SCANNER_LLM_PORT:-}" ]; then
+  FULL_LLM_URL="${SKILL_SCANNER_LLM_HOST}:${SKILL_SCANNER_LLM_PORT}${SKILL_SCANNER_LLM_BASE_PATH:-}"
+  cf set-env "${SCANNER_APP}" SKILL_SCANNER_LLM_BASE_URL "${FULL_LLM_URL}"
+fi
+if [ -n "${SKILL_SCANNER_LLM_MODEL:-}" ]; then
+  cf set-env "${SCANNER_APP}" SKILL_SCANNER_LLM_MODEL "${SKILL_SCANNER_LLM_MODEL}"
+fi
+if [ -n "${SKILL_SCANNER_LLM_API_KEY:-}" ]; then
+  cf set-env "${SCANNER_APP}" SKILL_SCANNER_LLM_API_KEY "${SKILL_SCANNER_LLM_API_KEY}"
+fi
 cf start "${SCANNER_APP}"
 cf map-route "${SCANNER_APP}" apps.internal --hostname "skillhub-scanner${APP_SUFFIX}"
 

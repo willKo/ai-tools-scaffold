@@ -25,6 +25,10 @@ GitLab protected/masked Variablen:
 - `INTERNAL_REGISTRY`
 - `ENTERPRISE_IDP_ISSUER`
 - Optional: `SKILL_SCANNER_LLM_BASE_URL`
+- Optional: `SKILL_SCANNER_LLM_HOST`
+- Optional: `SKILL_SCANNER_LLM_PORT`
+- Optional: `SKILL_SCANNER_LLM_BASE_PATH`
+- Optional: `SKILL_SCANNER_LLM_API_KEY`
 - Optional: `SKILL_SCANNER_LLM_MODEL`
 
 ## Managed Services

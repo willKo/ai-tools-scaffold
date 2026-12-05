@@ -114,6 +114,11 @@ Aktuelle CF-Dockerruntime-Prüfung:
 - SkillHub Scanner läuft im offiziellen Dockerfile auf Port 8000 und benötigt eine
   bestätigte CF-Portzuordnung oder einen kleinen Start-Wrapper.
 
+Für einen lokalen LLM wird ein eigener interner Service angenommen, zum Beispiel
+`http://llm.apps.internal:<port>`. Der Pfad `localhost` darf nicht als CF-Service-
+Hostname verwendet werden. Die OpenAI- oder Scanner-spezifische API-Kompatibilität
+ist vor dem Deployment zu bestätigen.
+
 Der Pin erfolgt bei JARs über Release-Version plus reproduzierbaren Build und bei Docker
 über einen unveränderlichen Tag oder Digest. Das deployte App-Artefakt muss auf den von
 Cloud Foundry bereitgestellten Port lauschen.

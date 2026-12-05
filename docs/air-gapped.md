@@ -85,6 +85,30 @@ Optional kann ein LLM-Endpunkt verwendet werden:
 - `SKILL_SCANNER_LLM_MODEL` auf ein internes Modell setzen
 - API-Key aus geschützten GitLab-Variablen setzen
 
+Host, Port und Pfad können unabhängig konfiguriert werden:
+
+```text
+SKILL_SCANNER_LLM_HOST=http://llm.apps.internal
+SKILL_SCANNER_LLM_PORT=11434
+SKILL_SCANNER_LLM_BASE_PATH=/v1
+SKILL_SCANNER_LLM_MODEL=<model-name>
+SKILL_SCANNER_LLM_API_KEY=<masked-secret>
+```
+
+Alternativ kann `SKILL_SCANNER_LLM_BASE_URL` als vollständige URL gesetzt werden.
+Ein voller Override hat Vorrang vor Host, Port und Pfad.
+
+Die Annahme für den PoC ist ein LLM als eigener interner Service in Cloud Foundry
+oder als intern erreichbarer Unternehmensendpunkt:
+
+```text
+SKILL_SCANNER_LLM_BASE_URL=http://llm.apps.internal:<port>
+```
+
+`localhost` ist in der Scanner-App nicht der LLM-Host, sondern die Scanner-Instanz
+selbst. Ein OpenAI-kompatibler Endpunkt oder die vom gewählten Scanner erwartete
+API-Variante muss daher in `SKILL_SCANNER_LLM_BASE_URL` geprüft werden.
+
 Ohne freigegebenes internes LLM:
 
 - Regel-/lokale Scan-Funktionen weiter verwenden

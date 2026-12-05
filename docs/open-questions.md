@@ -36,6 +36,12 @@ CF-, Broker- und Release-Prüfung als final gelten.
 | Review-Apps | Apps und MR-spezifische Services automatisch löschen | keine parallele Shared-Service-Nutzung |
 | Netzwerkmode | air-gapped/internal-first | interne Registry, IdP, LLM und Remote-MCP-Ziele |
 
+## Annahme für den lokalen LLM
+
+Der Scanner verwendet einen internen LLM-Service, nicht einen öffentlichen Provider.
+Als Startname wird `llm.apps.internal` mit einem bestätigten Port angenommen.
+Der konkrete Pfad ist erst nach LLM-/Scanner-Vertragsprüfung endgültig.
+
 ## Noch offene Integrationsentscheidungen
 
 Diese Punkte sind keine bloßen Bestätigungen. Das aktuelle Scaffolding darf dafür
