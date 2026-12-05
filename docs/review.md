@@ -27,6 +27,9 @@ Dieses Dokument bewertet den scaffoldierten PoC und trennt
 5. Review-Apps benötigen sauberes Cleanup.
 6. Backup und Restore sind nicht automatisiert.
 7. Main-Deployment muss vor Produktion um echte Genehmigungs- und Security-Regeln ergänzt werden.
+8. Der CF-Port der offiziellen Docker-Images ist release- und Startmodusabhängig.
+9. `VCAP_SERVICES` wird noch nicht in produktive MCPHub-/SkillHub-Variablen übersetzt.
+10. Redis ist optional geplant, aber der gewählte Release-Start kann Redis als Pflichtabhängigkeit lesen.
 
 ## Zusammenspiel
 

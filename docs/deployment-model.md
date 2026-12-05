@@ -104,6 +104,16 @@ lauschen. Vor dem ersten Push müssen MCPHub, SkillHub Backend, Web und Scanner 
 mit dem CF-Portverhalten geprüft werden. Ein Compose-Port oder Docker-`EXPOSE` allein
 ist kein Nachweis dafür, dass die Anwendung den CF-Port verwendet.
 
+Aktuelle CF-Dockerruntime-Prüfung:
+
+- MCPHub liest `PORT` und kann zusätzlich `MCPHUB_HOST=0.0.0.0` erhalten.
+- Spring-Boot-SkillHub muss mit dem CF-`PORT` beziehungsweise mit `SERVER_PORT`
+  des Release-Starts kompatibel sein.
+- SkillHub Web ist als Nginx auf Port 80 gedacht und benötigt eine bewusste
+  CF-Port-/Runtime-Konfiguration.
+- SkillHub Scanner läuft im offiziellen Dockerfile auf Port 8000 und benötigt eine
+  bestätigte CF-Portzuordnung oder einen kleinen Start-Wrapper.
+
 Der Pin erfolgt bei JARs über Release-Version plus reproduzierbaren Build und bei Docker
 über einen unveränderlichen Tag oder Digest. Das deployte App-Artefakt muss auf den von
 Cloud Foundry bereitgestellten Port lauschen.

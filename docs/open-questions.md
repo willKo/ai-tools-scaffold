@@ -35,6 +35,21 @@ CF-, Broker- und Release-Prüfung als final gelten.
 | Deployment | offizielle gepinnte Docker-Images bevorzugen | Java-Buildpack nur als alternative Validierung |
 | Review-Apps | Apps und MR-spezifische Services automatisch löschen | keine parallele Shared-Service-Nutzung |
 
+## Noch offene Integrationsentscheidungen
+
+Diese Punkte sind keine bloßen Bestätigungen. Das aktuelle Scaffolding darf dafür
+noch nicht als ausführbarer Produktivcode betrachtet werden:
+
+1. Welche konkrete VCAP-Credential-Felder liefert der gewählte PostgreSQL-Broker?
+2. Welche Cloud-Foundry-Variablen verwendet MCPHub für PostgreSQL und TLS?
+3. Welche Redis-Variablen verwendet die gewählte SkillHub-Release?
+4. Welche S3-/Object-Storage-Felder liefert der Broker und unterstützt SkillHub sie?
+5. Lauscht jedes Upstream-Image auf `$PORT` oder benötigt es einen Start-Wrapper?
+6. Welche OIDC-/OAuth-Fähigkeit unterstützen MCPHub und SkillHub im gewählten Release?
+7. Welches CF-Offering und welcher Plan gelten für PostgreSQL, Redis und Storage?
+8. Sind `apps.internal` und C2C Network Policies in der Ziel-Organisation freigegeben?
+9. Welche Release-Digests, Registries und Image-Spiegelungen werden verbindlich?
+
 ## P0 vor dem ersten Deployment
 
 ### Cloud Foundry

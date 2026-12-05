@@ -22,6 +22,7 @@ SCANNER_APP="skillhub-scanner${APP_SUFFIX}"
 
 cf push "${MCPHUB_APP}" -f cf/mcphub.yml --docker-image "${MCPHUB_IMAGE:?Set MCPHUB_IMAGE}" --no-start
 cf bind-service "${MCPHUB_APP}" "mcphub-db${APP_SUFFIX}"
+cf set-env "${MCPHUB_APP}" MCPHUB_HOST "0.0.0.0"
 cf set-env "${MCPHUB_APP}" MCPHUB_CREDENTIAL_ENCRYPTION_KEY "${MCPHUB_CREDENTIAL_ENCRYPTION_KEY:?Set MCPHUB_CREDENTIAL_ENCRYPTION_KEY}"
 cf start "${MCPHUB_APP}"
 
@@ -36,7 +37,7 @@ if [ "${SKILLHUB_REDIS_REQUIRED:-false}" = "true" ]; then
 fi
 cf bind-service "${BACKEND_APP}" "skillhub-storage${APP_SUFFIX}"
 cf set-env "${BACKEND_APP}" SKILLHUB_SECURITY_SCANNER_URL "http://skillhub-scanner${APP_SUFFIX}.apps.internal:8000"
-cf set-env "${BACKEND_APP}" SERVER_PORT "8080"
+# TODO: Verify Spring's CF PORT binding. Set SERVER_PORT/PORT only after release tests.
 cf start "${BACKEND_APP}"
 cf map-route "${BACKEND_APP}" apps.internal --hostname "skillhub-backend${APP_SUFFIX}"
 
