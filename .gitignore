@@ -1,0 +1,6 @@
+.env
+.cf/
+*.log
+dist/
+__pycache__/
+*.py[cod]

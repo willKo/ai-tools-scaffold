@@ -1,0 +1,82 @@
+stages:
+  - validate
+  - build
+  - provision
+  - deploy
+  - verify
+
+variables:
+  CF_API: "TODO_CF_API"
+  CF_ORG: "TODO_CF_ORG"
+
+.cf_auth:
+  before_script:
+    - cf api "$CF_API"
+    - cf auth "$CF_USERNAME" "$CF_PASSWORD"
+
+validate:
+  stage: validate
+  image: alpine:3.20
+  script:
+    - test -f cf/mcphub.yml
+    - test -f cf/skillhub-backend.yml
+    - test -f cf/skillhub-web.yml
+    - test -f scripts/cf-deploy.sh
+
+# TODO: Add build jobs only if a VCAP/startup wrapper image is required.
+
+provision_dev:
+  stage: provision
+  extends: .cf_auth
+  image: governmentpaas/cf-cli:latest
+  script:
+    - cf target -o "$CF_ORG" -s "$CF_DEV_SPACE"
+    - ./scripts/cf-provision.sh dev
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "dev"'
+
+deploy_review:
+  stage: deploy
+  extends: .cf_auth
+  image: governmentpaas/cf-cli:latest
+  script:
+    - ./scripts/cf-deploy.sh review "-mr-$CI_MERGE_REQUEST_IID"
+  environment:
+    name: review/mr-$CI_MERGE_REQUEST_IID
+    action: start
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+
+deploy_dev:
+  stage: deploy
+  extends: .cf_auth
+  image: governmentpaas/cf-cli:latest
+  script:
+    - ./scripts/cf-deploy.sh dev
+  environment:
+    name: development
+    action: start
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "dev"'
+
+deploy_main:
+  stage: deploy
+  extends: .cf_auth
+  image: governmentpaas/cf-cli:latest
+  script:
+    - ./scripts/cf-deploy.sh prod
+  environment:
+    name: production
+    action: start
+  when: manual
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+
+verify_deployments:
+  stage: verify
+  image: alpine:3.20
+  script:
+    - echo "TODO: curl health endpoints and run MCP/SkillHub smoke tests"
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == "dev"'

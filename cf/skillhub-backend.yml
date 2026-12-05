@@ -1,0 +1,15 @@
+---
+applications:
+  - name: skillhub-backend
+    memory: 2048M
+    instances: 1
+    docker:
+      # TODO: Replace through the GitLab CI registry image variable.
+      image: TODO_REGISTRY/enterprise-ai/skillhub-backend:TODO_RELEASE
+    health-check-type: port
+    routes:
+      - route: skillhub-api.TODO_CF_APPS_DOMAIN
+    services:
+      - skillhub-db
+      - skillhub-redis
+      - skillhub-storage

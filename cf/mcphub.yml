@@ -1,0 +1,16 @@
+---
+applications:
+  - name: mcphub
+    memory: 1024M
+    instances: 1
+    docker:
+      # TODO: Replace through the GitLab CI registry image variable.
+      image: TODO_REGISTRY/enterprise-ai/mcphub:TODO_RELEASE
+    health-check-type: port
+    routes:
+      - route: mcphub.TODO_CF_APPS_DOMAIN
+    services:
+      - mcphub-db
+    env:
+      USE_DB: "true"
+      # TODO: Set MCPHUB_CREDENTIAL_ENCRYPTION_KEY in GitLab CI and cf set-env.

@@ -1,0 +1,11 @@
+---
+applications:
+  - name: skillhub-web
+    memory: 512M
+    instances: 1
+    docker:
+      # TODO: Confirm web image and public route.
+      image: TODO_SKILLHUB_WEB_RELEASE_IMAGE
+    health-check-type: port
+    routes:
+      - route: skillhub.TODO_CF_APPS_DOMAIN
