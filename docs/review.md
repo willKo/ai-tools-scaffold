@@ -30,6 +30,8 @@ Dieses Dokument bewertet den scaffoldierten PoC und trennt
 8. Der CF-Port der offiziellen Docker-Images ist release- und Startmodusabhängig.
 9. `VCAP_SERVICES` wird noch nicht in produktive MCPHub-/SkillHub-Variablen übersetzt.
 10. Redis ist optional geplant, aber der gewählte Release-Start kann Redis als Pflichtabhängigkeit lesen.
+11. Öffentlich gespannte Upstream-Images ersetzen keine kontrollierte interne Registry.
+12. Externe GitHub-, LLM- und IdP-Funktionen müssen für den air-gapped Betrieb separat freigegeben sein.
 
 ## Zusammenspiel
 

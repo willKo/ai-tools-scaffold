@@ -34,6 +34,7 @@ CF-, Broker- und Release-Prüfung als final gelten.
 | MCP-Zugriff | benutzerspezifische Tokens bevorzugen | OAuth Discovery, PKCE, Audience und Scopes |
 | Deployment | offizielle gepinnte Docker-Images bevorzugen | Java-Buildpack nur als alternative Validierung |
 | Review-Apps | Apps und MR-spezifische Services automatisch löschen | keine parallele Shared-Service-Nutzung |
+| Netzwerkmode | air-gapped/internal-first | interne Registry, IdP, LLM und Remote-MCP-Ziele |
 
 ## Noch offene Integrationsentscheidungen
 

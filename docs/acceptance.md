@@ -38,3 +38,7 @@
 - [ ] Jede Docker-App lauscht auf dem CF-Port und nicht nur auf einem Compose-Port.
 - [ ] Backend→Scanner ist über interne Route und Network Policy erreichbar.
 - [ ] Web→Backend ist über interne Route und Network Policy erreichbar.
+- [ ] Alle Images stammen aus der freigegebenen internen Registry.
+- [ ] Deployment gelingt ohne öffentlichen Internetzugriff.
+- [ ] Externe GitHub-Synchronisation ist deaktiviert oder auf einen internen Mirror beschränkt.
+- [ ] Scanner ohne externen LLM bleibt funktionsfähig oder zeigt einen klar dokumentierten Deaktivierungszustand.

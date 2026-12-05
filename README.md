@@ -68,6 +68,7 @@ oder separaten GitLab-Projekt gesetzt. Auf GitHub ist daher keine CI notwendig.
 - [Offene Entscheidungen](docs/open-questions.md): priorisierte Fragen vor dem Deployment
 - [Rollenmodell](docs/roles.md): Plattform-, Skill-, MCP- und Nutzersichten
 - [Struktur-/Zusammenspiellreview](docs/review.md): Komponenten, Datenfluss und Prüfpunkte
+- [Air-Gapped Betrieb](docs/air-gapped.md): interne Registry, Spiegelung und Egress-Grenzen
 
 ## Branch-/Deployment-Modell
 
