@@ -1,0 +1,145 @@
+# Offene Entscheidungen und Fragen
+
+Diese Liste trennt Entscheidungen, die vor dem ersten Deployment getroffen werden
+müssen, von späteren Produktivanforderungen. Vorschläge sind Standardwerte für den
+PoC und keine bestätigten Produktivvorgaben.
+
+## P0 vor dem ersten Deployment
+
+### Cloud Foundry
+
+1. Welche CF API, Organisation und Spaces werden verwendet?
+2. Welche öffentlichen Domains stehen für MCPHub, SkillHub Web und die API zur Verfügung?
+3. Ist die interne Domain `apps.internal` aktiviert?
+4. Sind Docker-Anwendungen erlaubt und welche Registry darf gepullt werden?
+5. Sind C2C Network Policies für diese Rolle erlaubt?
+6. Welche CF-Rolle oder SSO-Authentifizierung kann die GitLab-Pipeline nutzen?
+
+Vorgeschlagener Wert:
+
+- drei Spaces: `dev`, `review`, `prod`
+- private interne Kommunikation über `apps.internal`
+- Docker-Images aus einer kontrollierten Registry
+- Cloud Foundry-Authentifizierung über kurze CI-Credentials oder Workload-Identity
+
+### Managed Services
+
+1. Welche Offering- und Plan-Namen liefert `cf marketplace` für PostgreSQL?
+2. Gibt es getrennte PostgreSQL-Services oder einen gemeinsamen Broker?
+3. Welches Redis-Angebot unterstützt Version, Passwort, TLS und gewünschte Region?
+4. Welches Object-Storage-Angebot unterstützt S3-kompatible Credentials?
+5. Welche Service-Parameter erzeugen JDBC-URLs, Bucketnamen und TLS-Flags?
+6. Sind getrennte Benutzer und Datenbanken für MCPHub und SkillHub erforderlich?
+
+Vorgeschlagener Wert:
+
+- getrennte PostgreSQL-Services für MCPHub und SkillHub
+- Redis Managed Service
+- S3-kompatibles Object Storage
+- keine gemeinsam verwendeten Datenbank-Credentials
+
+### Gepinnte Releases
+
+1. Welche MCPHub-Version wird unterstützt?
+2. Welche SkillHub-Version liefert `server`, `web` und `scanner` gemeinsam?
+3. Ist die Scanner-Kompatibilität für diese SkillHub-Version bestätigt?
+4. Welche Image-Digests oder unveränderlichen Tags werden verwendet?
+5. Sollen MCPHub und SkillHub aus ihrer offiziellen Registry oder gespiegelt verwendet werden?
+
+Vorgeschlagener Wert:
+
+- ein Release-Digest pro App
+- gleiches `SKILLHUB_VERSION` für Server, Web und Scanner
+- keine `latest`-Tags
+
+### MCPHub
+
+1. Unterstützt das gewählte Release PostgreSQL direkt oder nur Datei-Persistenz?
+2. Welche Datenbankvariablen sind erforderlich?
+3. Bleibt die Daten über Redeployments erhalten?
+4. Unterstützt MCPHub `PORT`, oder benötigt es einen Start-Wrapper?
+5. Wie wird der Encryption Key über Neustarts hinweg gespeichert?
+6. Ist Docker-in-Docker eine tatsächliche Release-Notwendigkeit oder nur für die erweiterte Imagevariante?
+
+### SkillHub
+
+1. Welchen festen Port verwendet das Backend nach CF-Routing?
+2. Unterstützt das Web den CF-`PORT` oder muss Nginx konfiguriert werden?
+3. Unterstützt der Scanner den CF-`PORT` oder läuft er ausschließlich auf 8000?
+4. Welche exakt benötigten Storage-Variablen stammen aus `compose.release.yml`?
+5. Welche Redis-TLS-, Sentinel- oder Cluster-Variablen sind nötig?
+6. Ist `SKILLHUB_PUBLIC_BASE_URL` für getrennte Web-/API-Routen identisch oder gibt es Subpaths?
+
+Vorgeschlagener Wert:
+
+- Backend-Port 8080
+- Web-Port 80 mit geprüfter CF-Port-Anpassung
+- Scanner-Port 8000
+- externe oder Managed-S3-Storage-Konfiguration
+
+## P1 vor Authentifizierung und Benutzerbetrieb
+
+### Identity Provider
+
+1. Wird GitLab OIDC als erster MVP-IdP verwendet?
+2. Welche Enterprise-Variante ersetzt oder ergänzt GitLab später?
+3. Welche OIDC-Issuer-, Client-ID-, Redirect-, Audience- und Scope-Werte gelten?
+4. Unterstützen MCPHub und SkillHub den gewählten IdP native?
+5. Wird Direct Auth zusätzlich benötigt?
+6. Unterstützt SkillHub Device Authorization und wie wird die Client-ID vergeben?
+
+Vorgeschlagener Start:
+
+- GitLab OIDC nur für einen isolierten PoC
+- später Keycloak oder ein bereits genehmigter Enterprise-IdP
+- keine reine OAuth-Proxy-Lösung als Ersatz für native Berechtigungsprüfung
+
+### Rollen und Berechtigungen
+
+1. Sind die Rollen `platform_admin`, `skill_publisher`, `skill_reader`, `mcp_admin`,
+   `mcp_user` und `security_reviewer` ausreichend?
+2. Welche GitLab/Gruppen-/IdP-Gruppen werden auf diese Rollen gemappt?
+3. Welche Skills sind öffentlich, intern oder rollenbasiert?
+4. Wer darf MCP-Serverkonfigurationen, Credentials und Freigaben ändern?
+5. Wer darf eine Skill-Version veröffentlichen, zurückziehen oder löschen?
+
+## P2 vor produktionsnahem Betrieb
+
+### Betrieb
+
+1. Welche Instanzenanzahlen gelten für MCPHub, SkillHub und den Scanner?
+2. Sind Rolling Deployment, Blue/Green oder Canary erforderlich?
+3. Welche Service-Level-Ziele gelten für Verfügbarkeit und Wiederherstellung?
+4. Wie werden Secrets rotiert?
+5. Wie werden Datenbankmigrationen und Rollbacks behandelt?
+6. Welche Backup- und Restore-Tests werden wiederholt?
+7. Wie werden Logs, Audit-Events und Correlation IDs exportiert?
+
+### Sicherheit und Compliance
+
+1. Dürfen MCP-Server externe Netzziele erreichen?
+2. Welche erlaubten MCP-Server und Methoden gelten als Allowlist?
+3. Welche technischen Accounts werden benötigt und wie werden deren Rechte begrenzt?
+4. Müssen Skill-Pakete auf Viren, Prompt-Injection und Secrets geprüft werden?
+5. Ist MCPHub Docker-in-Docker in erweiterter Variante für Produktion erlaubt?
+6. Sind personenbezogene Daten oder firmensensitive Daten in MCP-Logs möglich?
+7. Welche Aufbewahrungsdauer gilt für Logs und Skill-Artefakte?
+
+### Erweiterungen
+
+1. Ist der SkillHub-MCP-Adapter ein MVP-Baustein oder erst Phase zwei?
+2. Welche Tools sollen der Adapter anbieten?
+3. Soll der Adapter Benutzeridentität weiterreichen oder mit einem Service-Account arbeiten?
+4. Welche weiteren AI-Ressourcen werden relevant: Prompt-Bibliotheken, Modelle,
+   Agents, Knowledge Bases, Tools, Workflows oder Evaluations?
+
+## Empfohlenes Entscheidungsformat
+
+Für jede Antwort sollten mindestens festgehalten werden:
+
+- Entscheidung
+- Begründung
+- verantwortliche Gruppe
+- betroffener Release-/Broker-Stand
+- Ablaufdatum für Review
+- Verweis auf Test/Abnahme

@@ -6,5 +6,5 @@ applications:
     docker:
       # TODO: Confirm scanner image and release-specific network requirements.
       image: TODO_SKILLHUB_SCANNER_RELEASE_IMAGE
-    health-check-type: process
+    health-check-type: port
     no-route: true

@@ -236,6 +236,11 @@ CF-spezifische Startpunkte:
 - SkillHub Web und Scanner verwenden feste Containerports. Ein Start-Wrapper oder eine
   Runtime-Konfiguration kann nötig sein, damit sie den Cloud-Foundry-`PORT` verwenden.
 
+- SkillHub Web kommuniziert über eine interne Route mit dem Backend.
+- SkillHub Backend kommuniziert über eine interne Route mit dem Scanner.
+- Web, Backend und Scanner erhalten gezielte CF Network Policies.
+- PostgreSQL, Redis und Object Storage bleiben gebundenen Services vorbehalten.
+
 Siehe [Konfiguration](configuration.md).
 
 ### 8.4 Authentifizierung und Autorisierung

@@ -99,6 +99,11 @@ cf push skillhub-backend \
 Docker ist der bevorzugte Startpunkt für den PoC, wenn offizielle gepinnte Images ohne
 zusätzliche Quellbauprozesse verfügbar sind. Es wird kein Git-Dockerfile benötigt.
 
+Für CF muss jedes Docker-Image auf dem von der Plattform bereitgestellten `PORT`
+lauschen. Vor dem ersten Push müssen MCPHub, SkillHub Backend, Web und Scanner einzeln
+mit dem CF-Portverhalten geprüft werden. Ein Compose-Port oder Docker-`EXPOSE` allein
+ist kein Nachweis dafür, dass die Anwendung den CF-Port verwendet.
+
 Der Pin erfolgt bei JARs über Release-Version plus reproduzierbaren Build und bei Docker
 über einen unveränderlichen Tag oder Digest. Das deployte App-Artefakt muss auf den von
 Cloud Foundry bereitgestellten Port lauschen.

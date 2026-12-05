@@ -56,6 +56,7 @@ Noch nicht bestätigt:
 - Docker-Port 8000
 - Healthcheck `/health`
 - Backend über `SKILLHUB_SECURITY_SCANNER_URL`
+- CF-Port-Zuordnung für den Container muss vor Deployment geprüft werden
 
 ## Noch nicht bestätigt
 
@@ -65,3 +66,5 @@ Noch nicht bestätigt:
 - Enterprise-IdP
 - GitLab-Runner und Registry-Zugriff
 - Backup-/Restore-Automation
+- interne `apps.internal`-Domain des Zieltenants
+- Network-Policy-Funktion und CF-Clientberechtigungen

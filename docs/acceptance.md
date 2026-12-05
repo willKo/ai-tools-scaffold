@@ -35,3 +35,6 @@
 - [ ] `dev` deployt automatisch.
 - [ ] `main` deployt nur manuell.
 - [ ] Gepinnte Images werden als Release-Artefakte verwendet.
+- [ ] Jede Docker-App lauscht auf dem CF-Port und nicht nur auf einem Compose-Port.
+- [ ] Backend→Scanner ist über interne Route und Network Policy erreichbar.
+- [ ] Web→Backend ist über interne Route und Network Policy erreichbar.

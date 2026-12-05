@@ -8,6 +8,9 @@ stages:
 variables:
   CF_API: "TODO_CF_API"
   CF_ORG: "TODO_CF_ORG"
+  CF_DEV_SPACE: "dev"
+  CF_PROD_SPACE: "prod"
+  CF_REVIEW_SPACE: "review"
 
 .cf_auth:
   before_script:
@@ -21,7 +24,9 @@ validate:
     - test -f cf/mcphub.yml
     - test -f cf/skillhub-backend.yml
     - test -f cf/skillhub-web.yml
+    - test -f cf/skillhub-scanner.yml
     - test -f scripts/cf-deploy.sh
+    - bash -n scripts/cf-provision.sh scripts/cf-deploy.sh
 
 # TODO: Add build jobs only if a VCAP/startup wrapper image is required.
 
@@ -34,6 +39,27 @@ provision_dev:
     - ./scripts/cf-provision.sh dev
   rules:
     - if: '$CI_COMMIT_BRANCH == "dev"'
+
+provision_review:
+  stage: provision
+  extends: .cf_auth
+  image: governmentpaas/cf-cli:latest
+  script:
+    - cf target -o "$CF_ORG" -s "$CF_REVIEW_SPACE"
+    - ./scripts/cf-provision.sh review
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+
+provision_prod:
+  stage: provision
+  extends: .cf_auth
+  image: governmentpaas/cf-cli:latest
+  script:
+    - cf target -o "$CF_ORG" -s "$CF_PROD_SPACE"
+    - ./scripts/cf-provision.sh prod
+  when: manual
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
 
 deploy_review:
   stage: deploy

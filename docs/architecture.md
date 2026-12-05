@@ -35,7 +35,10 @@ Skills können unternehmensinterne Inhalte enthalten. Deshalb gelten:
 ## Netzwerk
 
 - Öffentliche Routen: MCPHub, SkillHub Web/API.
-- Interne Kommunikation: bevorzugt CF interne Routen und Network Policies.
+- Öffentliche API-Routen sind nur soweit erforderlich bereitzustellen.
+- Interne Kommunikation: CF interne Routen plus Network Policies.
+- Web→Backend: HTTP-Port 8080.
+- Backend→Scanner: HTTP-Port 8000.
 - Scanner und Datenbanken werden nicht öffentlich geroutet.
 - TLS endet am Platform-/Ingress-Layer; interne TLS-Anforderungen pro Managed Service prüfen.
 
@@ -43,3 +46,34 @@ Skills können unternehmensinterne Inhalte enthalten. Deshalb gelten:
 
 Der erste PoC läuft mit je einer Instanz. SkillHub Web/API und MCPHub können später separat skaliert werden.
 Redis/Storage sowie Datenbankverbindungspools müssen vor horizontaler Skalierung getestet werden.
+
+## CF Network Policies
+
+Die Apps erhalten standardmäßig keine Anwendungsseite-App-to-App-Konnektivität.
+Der Deployment-Script setzt daher gezielte Policies:
+
+```text
+skillhub-web     -> skillhub-backend:8080
+skillhub-backend -> skillhub-scanner:8000
+mcphub           -> externe Remote-MCP-Server: freigegebene Zielports
+```
+
+Beispiel:
+
+```bash
+cf add-network-policy skillhub-backend \
+  --destination skillhub-scanner \
+  --protocol tcp \
+  --port 8000
+```
+
+Die internen DNS-Namen werden als `*.apps.internal` geroutet, zum Beispiel:
+
+- `skillhub-backend.apps.internal`
+- `skillhub-scanner.apps.internal`
+
+Die exakten Hostnamen werden für Review-Apps mit der Merge-Request-ID erweitert.
+PostgreSQL, Redis und Object Storage werden über CF Service Bindings und nicht über
+Anwendungsrouten erreicht. Remote-MCP-Server außerhalb der CF-Apps benötigen
+standardmäßig outbound Egress-Freigaben oder C2C-Richtlinien nach ASG/Policy-Modell
+des Cloud-Foundry-Tenants.
