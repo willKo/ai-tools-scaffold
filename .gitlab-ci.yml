@@ -46,9 +46,29 @@ provision_review:
   image: governmentpaas/cf-cli:latest
   script:
     - cf target -o "$CF_ORG" -s "$CF_REVIEW_SPACE"
-    - ./scripts/cf-provision.sh review
+    - ./scripts/cf-provision.sh review "-mr-$CI_MERGE_REQUEST_IID"
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+
+cleanup_review:
+  stage: deploy
+  extends: .cf_auth
+  image: governmentpaas/cf-cli:latest
+  script:
+    - cf target -o "$CF_ORG" -s "$CF_REVIEW_SPACE"
+    - cf delete mcphub-mr-$CI_MERGE_REQUEST_IID -r -f
+    - cf delete skillhub-scanner-mr-$CI_MERGE_REQUEST_IID -r -f
+    - cf delete skillhub-backend-mr-$CI_MERGE_REQUEST_IID -r -f
+    - cf delete skillhub-web-mr-$CI_MERGE_REQUEST_IID -r -f
+    - cf delete-service mcphub-db-mr-$CI_MERGE_REQUEST_IID -f
+    - cf delete-service skillhub-db-mr-$CI_MERGE_REQUEST_IID -f
+    - cf delete-service skillhub-storage-mr-$CI_MERGE_REQUEST_IID -f
+    - if [ "${SKILLHUB_REDIS_REQUIRED:-false}" = "true" ]; then cf delete-service skillhub-redis-mr-$CI_MERGE_REQUEST_IID -f; fi
+  environment:
+    name: review/mr-$CI_MERGE_REQUEST_IID
+    action: stop
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_STATE == "closed"'
 
 provision_prod:
   stage: provision

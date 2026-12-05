@@ -22,6 +22,19 @@ Für einen ersten PoC wird folgende Struktur vorgeschlagen:
 Diese Entscheidungen halten den PoC klein und isoliert. Sie dürfen erst nach der
 CF-, Broker- und Release-Prüfung als final gelten.
 
+## Bereits getroffene Entscheidungen
+
+| Thema | Entscheidung | Offener Punkt |
+|---|---|---|
+| PostgreSQL | separate Services für MCPHub und SkillHub | Offering-, Plan- und Broker-Credential-Namen |
+| Redis | Managed Redis möglich; zunächst optional testen | Wird Redis vom gewählten Release zwingend benötigt? |
+| Object Storage | S3-kompatibler CF Managed Service | presigned URLs und VCAP-Credential-Mapping |
+| Authentifizierung | bis Release-Prüfung offen | Native OAuth-/OIDC-Unterstützung beider Produkte |
+| Rollen | Nutzer, Skill-Publisher, Plattform-Admin, Skill-Autor, Skill-Reviewer | konkrete Gruppen-/Feldmapping |
+| MCP-Zugriff | benutzerspezifische Tokens bevorzugen | OAuth Discovery, PKCE, Audience und Scopes |
+| Deployment | offizielle gepinnte Docker-Images bevorzugen | Java-Buildpack nur als alternative Validierung |
+| Review-Apps | Apps und MR-spezifische Services automatisch löschen | keine parallele Shared-Service-Nutzung |
+
 ## P0 vor dem ersten Deployment
 
 ### Cloud Foundry

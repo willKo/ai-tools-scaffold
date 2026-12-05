@@ -11,5 +11,4 @@ applications:
       - route: skillhub-api.TODO_CF_APPS_DOMAIN
     services:
       - skillhub-db
-      - skillhub-redis
       - skillhub-storage

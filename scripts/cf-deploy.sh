@@ -21,7 +21,7 @@ WEB_APP="skillhub-web${APP_SUFFIX}"
 SCANNER_APP="skillhub-scanner${APP_SUFFIX}"
 
 cf push "${MCPHUB_APP}" -f cf/mcphub.yml --docker-image "${MCPHUB_IMAGE:?Set MCPHUB_IMAGE}" --no-start
-cf bind-service "${MCPHUB_APP}" "mcphub-db"
+cf bind-service "${MCPHUB_APP}" "mcphub-db${APP_SUFFIX}"
 cf set-env "${MCPHUB_APP}" MCPHUB_CREDENTIAL_ENCRYPTION_KEY "${MCPHUB_CREDENTIAL_ENCRYPTION_KEY:?Set MCPHUB_CREDENTIAL_ENCRYPTION_KEY}"
 cf start "${MCPHUB_APP}"
 
@@ -30,9 +30,11 @@ cf start "${SCANNER_APP}"
 cf map-route "${SCANNER_APP}" apps.internal --hostname "skillhub-scanner${APP_SUFFIX}"
 
 cf push "${BACKEND_APP}" -f cf/skillhub-backend.yml --docker-image "${SKILLHUB_BACKEND_IMAGE:?Set SKILLHUB_BACKEND_IMAGE}" --no-start
-cf bind-service "${BACKEND_APP}" "skillhub-db"
-cf bind-service "${BACKEND_APP}" "skillhub-redis"
-cf bind-service "${BACKEND_APP}" "skillhub-storage"
+cf bind-service "${BACKEND_APP}" "skillhub-db${APP_SUFFIX}"
+if [ "${SKILLHUB_REDIS_REQUIRED:-false}" = "true" ]; then
+  cf bind-service "${BACKEND_APP}" "skillhub-redis${APP_SUFFIX}"
+fi
+cf bind-service "${BACKEND_APP}" "skillhub-storage${APP_SUFFIX}"
 cf set-env "${BACKEND_APP}" SKILLHUB_SECURITY_SCANNER_URL "http://skillhub-scanner${APP_SUFFIX}.apps.internal:8000"
 cf set-env "${BACKEND_APP}" SERVER_PORT "8080"
 cf start "${BACKEND_APP}"

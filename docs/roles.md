@@ -8,6 +8,13 @@ Die Plattform unterscheidet drei Ebenen:
 2. **Gruppen und Rollen:** Gruppen werden auf fachliche Plattformrechte abgebildet.
 3. **Ressourcenrechte:** Je Skill, Skill-Version und MCP-Server wird der konkrete Zugriff geprüft.
 
+## Für den Start festgelegt
+
+- MCP-Zugriff bevorzugt benutzerspezifische Tokens.
+- Die PoC-Rollen sind Nutzer, Skill-Autor, Skill-Reviewer, Skill-Publisher und Plattform-Administrator.
+- Technische Accounts erhalten keine persönlichen Berechtigungen.
+- Authentifizierung bleibt bis zur Release-Prüfung offen.
+
 Die Anwendung darf nicht allein auf einen OAuth-Proxy vertrauen. MCPHub und SkillHub
 müssen Gruppen, Scopes oder Benutzeransprüche selbst prüfen.
 
